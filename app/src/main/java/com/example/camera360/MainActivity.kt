@@ -19,8 +19,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.FrameLayout
 import android.graphics.Color
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 
 class MainActivity : Activity() {
     private lateinit var manager: CameraManager
@@ -42,9 +40,9 @@ class MainActivity : Activity() {
         backPreview.surfaceTextureListener = previewListener
         frontPreview.surfaceTextureListener = previewListener
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+        if (checkSelfPermission(Manifest.permission.CAMERA)
             != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 41)
+            requestPermissions(arrayOf(Manifest.permission.CAMERA), 41)
         } else {
             updateStatus("Проверяю поддержку одновременной работы камер…")
         }
